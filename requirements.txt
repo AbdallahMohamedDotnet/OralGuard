@@ -1,0 +1,4 @@
+-r runtime.txt
+matplotlib==3.10.8
+tensorflow-cpu==2.20.0
+keras==3.16.0

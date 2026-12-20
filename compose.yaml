@@ -1,0 +1,12 @@
+services:
+  demo:
+    build:
+      context: .
+      target: demo
+    ports: ["127.0.0.1:8501:8501"]
+  train:
+    profiles: ["training"]
+    build:
+      context: .
+      target: train
+    volumes: [".:/app"]

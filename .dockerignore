@@ -1,0 +1,11 @@
+dataset
+results
+oral_run
+report
+**/__pycache__
+models/*.keras
+models/*_model.pkl
+*.wav
+*.mp3
+
+models/parts

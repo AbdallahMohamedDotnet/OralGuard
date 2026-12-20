@@ -8,3 +8,6 @@ __pycache__/
 oral_run/
 reviewed.txt
 report/*.pdf
+
+models/oralguard.keras
+models/knn_model.pkl

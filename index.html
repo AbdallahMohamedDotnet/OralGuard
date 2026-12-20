@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OralGuard | Answer analysis</title><link rel="stylesheet" href="/src/styles.css">
+<header>OralGuard<button id="theme">Dark mode</button></header>
+<h1>How does this answer read?</h1>
+<p>Compare an English answer with human and ChatGPT writing in HC3. Try both examples to see how the same opening can lead to different scores.</p>
+<main><section><form><label for="answer">Answer or reviewed transcript</label>
+<textarea id="answer" dir="auto" rows="8" maxlength="12000" required placeholder="Paste an answer here…"></textarea>
+<nav><button type="submit">Analyze answer</button><button type="button" id="one">Example 1</button><button type="button" id="two">Example 2</button></nav>
+<p>Both examples are synthetic. Text stays on your local server.</p></form></section>
+<aside aria-live="polite"><small>EXPERIMENTAL ANN SCORE</small><h2 id="label">Awaiting an answer</h2><div id="score"></div><p id="opening"></p><p id="note">Scores at or above 0.5 receive the ChatGPT-like label. The score measures similarity to written examples.</p></aside></main>
+<footer>Research use only. A shared opening can occur in either class. This model has no oral-exam validation and cannot establish cheating or support grading.</footer>
+<script>
+const get=id=>document.getElementById(id), box=get('answer');
+get('theme').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';get('theme').textContent=dark?'Light mode':'Dark mode'};
+let version=0;
+box.oninput=()=>{version++;get('score').textContent=get('opening').textContent=get('note').textContent='';get('label').textContent='Awaiting analysis'};
+const samples=["There are several ways to save money. I tried the envelope thing last year and honestly I kept losing the envelopes. So now I put $20 aside on payday and leave it alone.","There are several ways to save money. One approach is to establish a monthly budget and track expenses regularly. Another option is to automate transfers to a savings account. Additionally, reviewing recurring expenses can help identify opportunities to reduce unnecessary spending. It is important to choose a strategy that aligns with your individual circumstances and financial goals."];
+['one','two'].forEach((id,i)=>get(id).onclick=()=>{box.value=samples[i];box.oninput();document.querySelector('form').requestSubmit()});
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();box.oninput();let key=version;
+try{const r=await fetch('/score',{method:'POST',body:box.value}),d=await r.json();if(key!==version)return;
+if(d.error)throw Error(d.error);
+get('label').textContent=d.label;get('score').textContent=d.score.toFixed(4);
+get('opening').textContent=d.opening?'Opening seen in training: “'+d.opening+'”':'No matching opening in the learned vocabulary.';
+get('note').textContent=(d.short?'Short sample. Interpret with extra caution. ':'')+'The threshold is 0.5. This score is uncalibrated and cannot prove AI use.'}
+catch(err){if(key===version)get('label').textContent=err.message}};
+</script></html>
