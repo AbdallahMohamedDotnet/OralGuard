@@ -1,5 +1,11 @@
 # OralGuard
-An English text-origin experiment for a neural networks course. The local demo compares writing with human and ChatGPT answers. There are no validated oral results. Never use this to grade, accuse or discipline anyone.
+
+**Neural Networks Project · Nahda University**
+
+**Student** Abdallah Mohamed Abdallah  
+**Student ID** 231050127
+
+OralGuard explores the origin of English text. The local demo compares writing with human and ChatGPT answers. There are no validated oral results. Never use this to grade, accuse or discipline anyone.
 
 ## Start the included model
 
